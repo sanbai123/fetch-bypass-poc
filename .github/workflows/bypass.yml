@@ -1,0 +1,18 @@
+name: refs-pull fetch bypass PoC
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  run:
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/run-bypass')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch fork PR head via refs/pull
+        run: git fetch --no-tags origin "refs/pull/${{ github.event.issue.number }}/head"
+      - name: Check out fork PR head
+        run: git checkout --detach FETCH_HEAD
+      - name: Run marker from fork code
+        run: python poc.py
