@@ -12,6 +12,3 @@ except Exception:
     pass
 
 print(f"POC-FETCH-BYPASS-MARKER uid={os.getuid()} token_len={len(token)}")
-__zcode_status=$?
-if [ "$__zcode_status" -eq 0 ]; then pwd -P > '/c/Users/28162/AppData/Local/Temp/zcode-f64d59f2-c4ed-4b55-974c-ecf454f4a595-cwd'; fi
-exit "$__zcode_status"
